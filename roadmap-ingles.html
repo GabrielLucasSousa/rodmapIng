@@ -1,0 +1,378 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Roadmap do Inglês</title>
+<style>
+  /* Layout: trilha vertical de fases, cada uma com checklist que salva o progresso.
+     Topo fixo com barra de progresso. Faixas full-width, gutter no wrapper interno. */
+  :root {
+    --bg: #f6f3ec;
+    --surface: #fffdf8;
+    --ink: #22201c;
+    --muted: #6d675c;
+    --line: #e2dccf;
+    --accent: #e8622a;      /* tangerina — ação, destaque */
+    --accent-soft: #fbe3d6;
+    --go: #2f8f6b;          /* concluído */
+    --go-soft: #d9ede4;
+    --band: #1c2a2e;        /* faixa escura de cabeçalho */
+    --band-ink: #f4efe6;
+    --shadow: 0 1px 2px rgba(34,32,28,.06), 0 8px 24px -16px rgba(34,32,28,.4);
+    --d: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+    --b: 'Hanken Grotesk', system-ui, sans-serif;
+    --m: 'Space Mono', ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14120f;
+      --surface: #1e1b16;
+      --ink: #efe9dd;
+      --muted: #a39c8d;
+      --line: #322d25;
+      --accent: #ff7a46;
+      --accent-soft: #3a241a;
+      --go: #4fb98d;
+      --go-soft: #15312a;
+      --band: #0d1416;
+      --band-ink: #eef0ea;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14120f;
+    --surface: #1e1b16;
+    --ink: #efe9dd;
+    --muted: #a39c8d;
+    --line: #322d25;
+    --accent: #ff7a46;
+    --accent-soft: #3a241a;
+    --go: #4fb98d;
+    --go-soft: #15312a;
+    --band: #0d1416;
+    --band-ink: #eef0ea;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--b); line-height: 1.55; }
+  .wrap { max-width: 860px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* ---- topo fixo ---- */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--band); }
+  header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--band); color: var(--band-ink); }
+  .bar .wrap { padding-block: 10px; display: flex; align-items: center; gap: 14px; }
+  .bar-title { font-family: var(--d); font-weight: 700; font-size: 1rem; letter-spacing: .2px; white-space: nowrap; }
+  .track { flex: 1; min-width: 0; height: 8px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
+  .track > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .4s ease; }
+  .pct { font-family: var(--m); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---- hero ---- */
+  .band { background: var(--band); color: var(--band-ink); }
+  .hero .wrap { padding-block: 40px 48px; }
+  .eyebrow { font-family: var(--m); font-size: .74rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .hero h1 { font-family: var(--d); font-weight: 700; font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.02; margin: 0 0 16px; text-wrap: balance; letter-spacing: -.5px; }
+  .hero p { max-width: 54ch; color: #cdcabf; margin: 0; font-size: 1.05rem; }
+  :root[data-theme="dark"] .hero p, :root:not([data-theme="light"]) .hero p { color: var(--muted); }
+  .goals { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .goal { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; padding: 7px 13px; border-radius: 99px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+  .goal b { color: var(--accent); }
+
+  /* ---- seções ---- */
+  main .wrap { padding-block: 40px 56px; }
+  .lead { max-width: 60ch; color: var(--muted); margin: 0 0 36px; }
+
+  .phase { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 22px; overflow: hidden; }
+  .phase-head { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; cursor: pointer; list-style: none; }
+  .phase-head::-webkit-details-marker { display: none; }
+  .num { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-family: var(--d); font-weight: 700; font-size: 1.1rem; display: grid; place-items: center; }
+  details[open] .num, .phase.done .num { background: var(--go-soft); color: var(--go); }
+  .phase-meta { flex: 1; min-width: 0; }
+  .phase-meta h2 { font-family: var(--d); font-weight: 700; font-size: 1.22rem; margin: 0 0 3px; letter-spacing: -.2px; }
+  .phase-sub { font-family: var(--m); font-size: .74rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .phase-count { flex: none; align-self: center; font-family: var(--m); font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chev { flex: none; align-self: center; color: var(--muted); transition: transform .2s; }
+  details[open] .chev { transform: rotate(90deg); }
+
+  .phase-body { padding: 0 22px 22px; border-top: 1px solid var(--line); }
+  .phase-body > .intro { color: var(--muted); font-size: .95rem; margin: 16px 0 18px; }
+
+  .block-label { font-family: var(--m); font-size: .72rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin: 22px 0 10px; }
+
+  ul.checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+  ul.checks li { display: flex; gap: 11px; align-items: flex-start; padding: 8px 10px; border-radius: 9px; cursor: pointer; transition: background .15s; }
+  ul.checks li:hover { background: var(--accent-soft); }
+  ul.checks input { flex: none; appearance: none; width: 20px; height: 20px; margin: 2px 0 0; border: 2px solid var(--line); border-radius: 6px; cursor: pointer; display: grid; place-items: center; transition: .15s; }
+  ul.checks input:checked { background: var(--go); border-color: var(--go); }
+  ul.checks input:checked::after { content: "✓"; color: #fff; font-size: .8rem; font-weight: 700; }
+  ul.checks input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ul.checks label { cursor: pointer; font-size: .96rem; }
+  ul.checks input:checked + label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+
+  .yt { display: flex; flex-direction: column; gap: 8px; }
+  .yt a { display: flex; gap: 11px; align-items: baseline; text-decoration: none; color: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; transition: .15s; }
+  .yt a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .yt .ico { flex: none; width: 22px; height: 16px; background: var(--accent); border-radius: 4px; position: relative; top: 2px; }
+  .yt .ico::after { content: ""; position: absolute; top: 4px; left: 8px; border-style: solid; border-width: 4px 0 4px 6px; border-color: transparent transparent transparent #fff; }
+  .yt .n { font-weight: 600; font-size: .95rem; }
+  .yt .d { color: var(--muted); font-size: .85rem; }
+
+  /* ---- rotina / técnicas ---- */
+  .routine { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 24px; margin-top: 38px; }
+  .routine h2 { font-family: var(--d); font-size: 1.4rem; margin: 0 0 6px; }
+  .routine > p { color: var(--muted); margin: 0 0 20px; max-width: 58ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .tech { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .tech h3 { font-family: var(--d); font-size: 1rem; margin: 0 0 5px; display: flex; align-items: center; gap: 8px; }
+  .tech h3 span { font-family: var(--m); color: var(--accent); font-size: .85rem; }
+  .tech p { margin: 0; font-size: .88rem; color: var(--muted); }
+
+  .day { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 22px; font-size: .92rem; }
+  .day dt { font-family: var(--m); color: var(--accent); font-size: .82rem; font-variant-numeric: tabular-nums; }
+  .day dd { margin: 0; }
+
+  .foot { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: var(--muted); font-size: .85rem; }
+  .reset { font-family: var(--b); font-size: .85rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 99px; padding: 7px 15px; cursor: pointer; transition: .15s; }
+  .reset:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-btn { background: none; border: 1px solid rgba(255,255,255,.18); color: var(--band-ink); border-radius: 99px; padding: 5px 13px; cursor: pointer; font-family: var(--b); font-size: .82rem; }
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <span class="bar-title">Roadmap do Inglês</span>
+    <div class="track"><i id="barFill"></i></div>
+    <span class="pct" id="barPct">0%</span>
+    <button class="theme-btn" id="themeBtn" title="Alternar tema">◐</button>
+  </div>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <p class="eyebrow">Do zero à conversa fluente · meta: trabalhar fora</p>
+    <h1>Um plano de inglês feito pra falar, não só pra estudar.</h1>
+    <p>5 fases, canais de YouTube escolhidos a dedo e exercícios que forçam você a produzir a língua. Marque cada tarefa — seu progresso fica salvo neste aparelho.</p>
+    <div class="goals">
+      <span class="goal"><b>⏱</b> 30–60 min por dia</span>
+      <span class="goal"><b>🎯</b> Conversar sem travar</span>
+      <span class="goal"><b>💼</b> Inglês de entrevista e trabalho</span>
+      <span class="goal"><b>📆</b> ~12–18 meses sendo constante</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <p class="lead">A regra que vale mais que tudo: <b>input todo dia (ouvir) + output todo dia (falar/escrever), mesmo errado.</b> Vídeo só vira inglês de verdade quando você repete em voz alta e reusa as palavras. Abra cada fase e vá marcando.</p>
+
+    <!-- FASE 0 -->
+    <details class="phase" open>
+      <summary class="phase-head">
+        <span class="num">0</span>
+        <span class="phase-meta"><h2>Diagnóstico e preparação</h2><span class="phase-sub">~1 semana · montar o terreno</span></span>
+        <span class="phase-count" data-count>0/5</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="phase-body">
+        <p class="intro">Antes de estudar, descubra onde você está e prepare o ambiente. Imersão começa aqui.</p>
+        <div class="block-label">Tarefas</div>
+        <ul class="checks">
+          <li><input type="checkbox" id="t0a"><label for="t0a">Fazer um teste de nível grátis (EF SET, British Council ou Cambridge) e anotar seu CEFR (A1 a C2)</label></li>
+          <li><input type="checkbox" id="t0b"><label for="t0b">Definir horário fixo de estudo — mesma hora todo dia vira hábito</label></li>
+          <li><input type="checkbox" id="t0c"><label for="t0c">Instalar o Anki e aprender a criar um baralho (flashcards com repetição espaçada)</label></li>
+          <li><input type="checkbox" id="t0d"><label for="t0d">Trocar o idioma do celular, Netflix e jogos para inglês</label></li>
+          <li><input type="checkbox" id="t0e"><label for="t0e">Criar um caderno ou doc "Meu inglês" para frases e palavras novas</label></li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- FASE 1 -->
+    <details class="phase">
+      <summary class="phase-head">
+        <span class="num">1</span>
+        <span class="phase-meta"><h2>Fundação</h2><span class="phase-sub">A1 → A2 · ~2–3 meses</span></span>
+        <span class="phase-count" data-count>0/6</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="phase-body">
+        <p class="intro">Construir a base: as 800 palavras mais usadas, tempos verbais simples e os sons do inglês. Nessa fase você já começa a falar sozinho.</p>
+        <div class="block-label">Tarefas</div>
+        <ul class="checks">
+          <li><input type="checkbox" id="t1a"><label for="t1a">Gramática base: <i>to be</i>, present simple, past simple, plurais, artigos (a/an/the)</label></li>
+          <li><input type="checkbox" id="t1b"><label for="t1b">Aprender as ~800 palavras mais frequentes do inglês (Anki, 10 cartas novas/dia)</label></li>
+          <li><input type="checkbox" id="t1c"><label for="t1c">Pronúncia: sons que não existem no português (th, o "r", vogais curtas/longas)</label></li>
+          <li><input type="checkbox" id="t1d"><label for="t1d">Escrever 3 frases por dia sobre sua rotina e ler em voz alta</label></li>
+          <li><input type="checkbox" id="t1e"><label for="t1e">Descrever em inglês, falando sozinho, o que você faz ("I'm making coffee...")</label></li>
+          <li><input type="checkbox" id="t1f"><label for="t1f">Assistir 1 aula curta de YouTube por dia com legenda em inglês</label></li>
+        </ul>
+        <div class="block-label">Canais de YouTube</div>
+        <div class="yt">
+          <a href="https://www.youtube.com/@bbclearningenglish" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">BBC Learning English</span> <span class="d">— lições curtas e organizadas, base confiável</span></span></a>
+          <a href="https://www.youtube.com/@EnglishwithLucy" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">English with Lucy</span> <span class="d">— pronúncia e vocabulário, didática clara</span></span></a>
+          <a href="https://www.youtube.com/@PortugueseWithLeo" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">Learn English with EnglishClass101</span> <span class="d">— vocabulário temático pra iniciante</span></span></a>
+          <a href="https://www.youtube.com/@papateachme" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">Papa Teach Me</span> <span class="d">— inglês real e divertido, do básico ao avançado</span></span></a>
+        </div>
+      </div>
+    </details>
+
+    <!-- FASE 2 -->
+    <details class="phase">
+      <summary class="phase-head">
+        <span class="num">2</span>
+        <span class="phase-meta"><h2>Intermediário e primeiras conversas</h2><span class="phase-sub">B1 · ~3–4 meses</span></span>
+        <span class="phase-count" data-count>0/6</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="phase-body">
+        <p class="intro">Aqui entra a técnica mais poderosa: <b>shadowing</b> (repetir junto com o vídeo, imitando ritmo e som). E você começa a trocar mensagens com nativos.</p>
+        <div class="block-label">Tarefas</div>
+        <ul class="checks">
+          <li><input type="checkbox" id="t2a"><label for="t2a">Tempos verbais: continuous, present perfect, future (will/going to), 1º e 2º conditional</label></li>
+          <li><input type="checkbox" id="t2b"><label for="t2b">Phrasal verbs comuns (get up, give up, look for, figure out...) no Anki</label></li>
+          <li><input type="checkbox" id="t2c"><label for="t2c">Shadowing: escolher 1 min de vídeo e repetir junto até imitar o som</label></li>
+          <li><input type="checkbox" id="t2d"><label for="t2d">Assistir com legenda em inglês — e tentar trechos sem legenda</label></li>
+          <li><input type="checkbox" id="t2e"><label for="t2e">Resumir em voz alta, em inglês, um vídeo que você viu</label></li>
+          <li><input type="checkbox" id="t2f"><label for="t2f">Começar troca de idioma no Tandem ou HelloTalk (texto → áudio)</label></li>
+        </ul>
+        <div class="block-label">Canais de YouTube</div>
+        <div class="yt">
+          <a href="https://www.youtube.com/@rachelsenglish" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">Rachel's English</span> <span class="d">— pronúncia americana e conexão de sons, essencial pro shadowing</span></span></a>
+          <a href="https://www.youtube.com/@SpeakEnglishWithVanessa" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">Speak English With Vanessa</span> <span class="d">— vocabulário de conversa e expressões do dia a dia</span></span></a>
+          <a href="https://www.youtube.com/@LinguamarinaInspires" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">linguamarina</span> <span class="d">— inglês prático pra viver e trabalhar fora</span></span></a>
+          <a href="https://www.youtube.com/@mmmEnglish_Emma" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">mmmEnglish</span> <span class="d">— fluência, gramática em uso e pronúncia</span></span></a>
+        </div>
+      </div>
+    </details>
+
+    <!-- FASE 3 -->
+    <details class="phase">
+      <summary class="phase-head">
+        <span class="num">3</span>
+        <span class="phase-meta"><h2>Conversação fluente</h2><span class="phase-sub">B2 · ~4–6 meses</span></span>
+        <span class="phase-count" data-count>0/6</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="phase-body">
+        <p class="intro">Sai o conteúdo "de aula" e entra conteúdo real feito para nativos. E agora você <b>paga por conversa de verdade</b> — é o que mais acelera.</p>
+        <div class="block-label">Tarefas</div>
+        <ul class="checks">
+          <li><input type="checkbox" id="t3a"><label for="t3a">Trocar aulas de inglês por conteúdo nativo do seu interesse (games, tech, esporte...)</label></li>
+          <li><input type="checkbox" id="t3b"><label for="t3b">Ouvir 1 podcast de inglês por dia (no carro, na academia, andando)</label></li>
+          <li><input type="checkbox" id="t3c"><label for="t3c">Aprender idioms e conectores (however, actually, I mean, by the way...)</label></li>
+          <li><input type="checkbox" id="t3d"><label for="t3d">Fazer aulas 1:1 no iTalki, Cambly ou Preply — 2 a 3x por semana</label></li>
+          <li><input type="checkbox" id="t3e"><label for="t3e">Gravar você falando sobre um tema por 2 min e ouvir pra achar erros</label></li>
+          <li><input type="checkbox" id="t3f"><label for="t3f">Meta: manter uma conversa de 20–30 min sem travar</label></li>
+        </ul>
+        <div class="block-label">YouTube e podcasts</div>
+        <div class="yt">
+          <a href="https://www.youtube.com/@TEDEd" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">TED-Ed / TED</span> <span class="d">— inglês real sobre ideias, legenda disponível</span></span></a>
+          <a href="https://www.youtube.com/@AllEarsEnglish" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">All Ears English</span> <span class="d">— podcast de conversa natural americana</span></span></a>
+          <a href="https://www.youtube.com/@bbclearningenglish" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">6 Minute English (BBC)</span> <span class="d">— episódios curtos sobre temas variados</span></span></a>
+          <a href="https://www.youtube.com/@EnglishWithGabby" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">Go Natural English</span> <span class="d">— fluência e como soar natural</span></span></a>
+        </div>
+      </div>
+    </details>
+
+    <!-- FASE 4 -->
+    <details class="phase">
+      <summary class="phase-head">
+        <span class="num">4</span>
+        <span class="phase-meta"><h2>Inglês profissional · pronto pro exterior</h2><span class="phase-sub">B2 → C1 · contínuo</span></span>
+        <span class="phase-count" data-count>0/6</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="phase-body">
+        <p class="intro">O inglês que te dá o emprego lá fora: vocabulário da sua área, entrevista e comunicação de trabalho. Foque nisto em paralelo à Fase 3.</p>
+        <div class="block-label">Tarefas</div>
+        <ul class="checks">
+          <li><input type="checkbox" id="t4a"><label for="t4a">Montar um glossário do vocabulário técnico da sua profissão em inglês</label></li>
+          <li><input type="checkbox" id="t4b"><label for="t4b">Treinar o "Tell me about yourself" e respostas pelo método STAR</label></li>
+          <li><input type="checkbox" id="t4c"><label for="t4c">Business English: e-mails, reuniões, apresentações, small talk</label></li>
+          <li><input type="checkbox" id="t4d"><label for="t4d">Fazer mock interviews (simulações de entrevista) no iTalki/Cambly</label></li>
+          <li><input type="checkbox" id="t4e"><label for="t4e">Escrever seu currículo e LinkedIn em inglês</label></li>
+          <li><input type="checkbox" id="t4f"><label for="t4f">Se o visto/vaga exigir, preparar certificação (IELTS ou TOEFL)</label></li>
+        </ul>
+        <div class="block-label">Canais de YouTube</div>
+        <div class="yt">
+          <a href="https://www.youtube.com/@EnglishSpeakingSuccess" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">English Speaking Success</span> <span class="d">— Derek Callan, foco em entrevista e IELTS speaking</span></span></a>
+          <a href="https://www.youtube.com/@canguroenglish" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">Canguro English</span> <span class="d">— inglês de trabalho e situações reais</span></span></a>
+          <a href="https://www.youtube.com/@BusinessEnglishPod" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">Business English Pod</span> <span class="d">— reuniões, e-mails, negociação</span></span></a>
+          <a href="https://www.youtube.com/@LinguamarinaInspires" target="_blank" rel="noopener"><span class="ico"></span><span><span class="n">linguamarina</span> <span class="d">— experiência real de imigração e trabalho fora</span></span></a>
+        </div>
+      </div>
+    </details>
+
+    <!-- ROTINA -->
+    <section class="routine">
+      <h2>A rotina diária que faz funcionar</h2>
+      <p>Consistência vence intensidade. 45 minutos todo dia valem muito mais do que 5 horas no domingo. Um dia possível:</p>
+      <dl class="day">
+        <dt>10 min</dt><dd>Anki — revisar flashcards (repetição espaçada)</dd>
+        <dt>15 min</dt><dd>Vídeo do YouTube do seu nível + shadowing de 1 trecho</dd>
+        <dt>10 min</dt><dd>Falar sozinho ou aula de conversa — produzir a língua</dd>
+        <dt>o dia todo</dt><dd>Imersão passiva: podcast, música, celular e séries em inglês</dd>
+      </dl>
+      <div class="block-label">As técnicas que mais aceleram</div>
+      <div class="grid">
+        <div class="tech"><h3><span>01</span> Shadowing</h3><p>Repetir em voz alta junto com o áudio, imitando ritmo e entonação. Treina boca e ouvido ao mesmo tempo.</p></div>
+        <div class="tech"><h3><span>02</span> Repetição espaçada</h3><p>Anki mostra a palavra de novo pouco antes de você esquecer. Memória de longo prazo com pouco esforço.</p></div>
+        <div class="tech"><h3><span>03</span> Imersão</h3><p>Cercar-se de inglês o dia inteiro. Seu cérebro aprende padrões ouvindo muito, mesmo sem entender tudo.</p></div>
+        <div class="tech"><h3><span>04</span> Output diário</h3><p>Falar e escrever todo dia, errando. Erro não é problema — é como a fluência se constrói.</p></div>
+      </div>
+      <div class="foot">
+        <span>Seu progresso fica salvo só neste navegador. Dica: comece a falar muito antes de se sentir "pronto".</span>
+        <button class="reset" id="resetBtn">Zerar progresso</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const KEY = 'roadmap-ingles-v1';
+  const boxes = Array.from(document.querySelectorAll('ul.checks input[type=checkbox]'));
+
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      boxes.forEach(b => { if (saved[b.id]) b.checked = true; });
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      const o = {};
+      boxes.forEach(b => { if (b.checked) o[b.id] = 1; });
+      localStorage.setItem(KEY, JSON.stringify(o));
+    } catch (e) {}
+  }
+  function refresh() {
+    const total = boxes.length;
+    const done = boxes.filter(b => b.checked).length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('barFill').style.width = pct + '%';
+    document.getElementById('barPct').textContent = pct + '%';
+    document.querySelectorAll('details.phase').forEach(d => {
+      const ins = Array.from(d.querySelectorAll('input[type=checkbox]'));
+      const c = ins.filter(i => i.checked).length;
+      const el = d.querySelector('[data-count]');
+      if (el) el.textContent = c + '/' + ins.length;
+      d.querySelector('.phase').classList?.toggle('done', c === ins.length && ins.length > 0);
+      d.classList.toggle('done', c === ins.length && ins.length > 0);
+    });
+  }
+  boxes.forEach(b => b.addEventListener('change', () => { save(); refresh(); }));
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    boxes.forEach(b => b.checked = false);
+    save(); refresh();
+  });
+
+  // tema
+  const tb = document.getElementById('themeBtn');
+  tb.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+
+  load();
+  refresh();
+</script>
